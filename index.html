@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thyroid Amor - Aplicación para el manejo de la tiroides">
+    <meta name="theme-color" content="#FFB6C1">
+    <title>Thyroid Amor</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de carga -->
+        <div id="splash-screen" class="splash-screen">
+            <div class="thyroid-logo">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                    <path d="M60 20 C30 20, 20 40, 20 60 C20 65, 25 70, 30 70 C35 70, 40 65, 40 60 C40 55, 45 50, 60 50 C75 50, 80 55, 80 60 C80 65, 85 70, 90 70 C95 70, 100 65, 100 60 C100 40, 90 20, 60 20 Z" fill="#FF69B4"/>
+                    <circle cx="45" cy="55" r="3" fill="#FFF"/>
+                    <circle cx="75" cy="55" r="3" fill="#FFF"/>
+                    <path d="M 50 65 Q 60 70 70 65" stroke="#FFF" stroke-width="2" fill="none"/>
+                </svg>
+            </div>
+            <h1>Thyroid Amor</h1>
+            <p class="gratis-badge">100% GRATIS</p>
+            <div class="loader"></div>
+        </div>
+
+        <!-- Pantalla de inicio/login -->
+        <div id="home-screen" class="screen hidden">
+            <div class="hero-section">
+                <div class="thyroid-icon">
+                    <svg width="100" height="100" viewBox="0 0 120 120">
+                        <path d="M60 20 C30 20, 20 40, 20 60 C20 65, 25 70, 30 70 C35 70, 40 65, 40 60 C40 55, 45 50, 60 50 C75 50, 80 55, 80 60 C80 65, 85 70, 90 70 C95 70, 100 65, 100 60 C100 40, 90 20, 60 20 Z" fill="#FF69B4"/>
+                        <circle cx="45" cy="55" r="3" fill="#FFF"/>
+                        <circle cx="75" cy="55" r="3" fill="#FFF"/>
+                        <path d="M 50 65 Q 60 70 70 65" stroke="#FFF" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <h1>Thyroid Amor</h1>
+                <p class="subtitle">Una aplicación móvil para el manejo de la tiroides</p>
+                <span class="badge">100% GRATIS</span>
+            </div>
+
+            <div class="auth-container">
+                <div id="login-form" class="auth-form">
+                    <h2>Iniciar Sesión</h2>
+                    <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                    <button class="btn btn-primary" onclick="login()">Ingresar</button>
+                    <button class="btn btn-secondary" onclick="loginDemo()" style="margin-top: 10px;">🎭 Probar con usuario demo</button>
+                    <div style="background: #FFF5F7; padding: 10px; border-radius: 10px; margin-top: 10px; font-size: 0.85em; text-align: center;">
+                        <strong>Usuario demo:</strong><br>
+                        📧 demo@thyroidamor.com<br>
+                        🔑 demo123
+                    </div>
+                    <p class="switch-auth">¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate</a></p>
+                </div>
+
+                <div id="register-form" class="auth-form hidden">
+                    <h2>Registro</h2>
+                    <input type="text" id="reg-name" placeholder="Nombre completo" required>
+                    <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+                    <input type="password" id="reg-password" placeholder="Contraseña" required>
+                    <input type="number" id="reg-age" placeholder="Edad" min="15" required>
+                    <select id="reg-gender" required>
+                        <option value="">Seleccionar género</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <select id="reg-condition" required>
+                        <option value="">Condición tiroidea</option>
+                        <option value="hipotiroidismo">Hipotiroidismo</option>
+                        <option value="hipertiroidismo">Hipertiroidismo</option>
+                        <option value="tiroiditis">Tiroiditis</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="register()">Registrarse</button>
+                    <p class="switch-auth">¿Ya tienes cuenta? <a href="#" onclick="showLogin()">Inicia sesión</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard principal -->
+        <div id="dashboard-screen" class="screen hidden">
+            <header class="app-header">
+                <h2>Thyroid Amor</h2>
+                <button class="btn-icon" onclick="showProfile()">👤</button>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="card" onclick="showSymptoms()">
+                    <div class="card-icon">😟</div>
+                    <h3>Síntomas</h3>
+                    <p>Registra cómo te sientes</p>
+                </div>
+
+                <div class="card" onclick="showWeight()">
+                    <div class="card-icon">⚖️</div>
+                    <h3>Peso</h3>
+                    <p>Controla tu peso</p>
+                </div>
+
+                <div class="card" onclick="showHeight()">
+                    <div class="card-icon">📏</div>
+                    <h3>Altura</h3>
+                    <p>Registra tu altura</p>
+                </div>
+
+                <div class="card" onclick="showNeckPhoto()">
+                    <div class="card-icon">📷</div>
+                    <h3>Foto del Cuello</h3>
+                    <p>Seguimiento visual</p>
+                </div>
+
+                <div class="card" onclick="showMedicalTests()">
+                    <div class="card-icon">🧪</div>
+                    <h3>Exámenes Médicos</h3>
+                    <p>Resultados de laboratorio</p>
+                </div>
+
+                <div class="card" onclick="showMedication()">
+                    <div class="card-icon">💊</div>
+                    <h3>Medicamentos</h3>
+                    <p>Control de tratamiento</p>
+                </div>
+
+                <div class="card" onclick="showEducation()">
+                    <div class="card-icon">📚</div>
+                    <h3>Educación</h3>
+                    <p>Información sobre tiroides</p>
+                </div>
+
+                <div class="card" onclick="showPsychology()">
+                    <div class="card-icon">🧠</div>
+                    <h3>Apoyo Psicológico</h3>
+                    <p>Chatbot de ayuda</p>
+                </div>
+
+                <div class="card" onclick="showCommunity()">
+                    <div class="card-icon">👥</div>
+                    <h3>Comunidad</h3>
+                    <p>Conecta con otros</p>
+                </div>
+
+                <div class="card" onclick="showReports()">
+                    <div class="card-icon">📊</div>
+                    <h3>Reportes</h3>
+                    <p>Tu evolución</p>
+                </div>
+
+                <div class="card" onclick="showAppointments()">
+                    <div class="card-icon">🗓️</div>
+                    <h3>Citas Médicas</h3>
+                    <p>Gestiona tus citas</p>
+                </div>
+
+                <div class="card" onclick="showExercise()">
+                    <div class="card-icon">🏃</div>
+                    <h3>Ejercicios</h3>
+                    <p>Rutinas recomendadas</p>
+                </div>
+            </div>
+
+            <nav class="bottom-nav">
+                <button class="nav-btn active" onclick="showDashboard()">🏠<span>Inicio</span></button>
+                <button class="nav-btn" onclick="showSymptoms()">📝<span>Registro</span></button>
+                <button class="nav-btn" onclick="showCommunity()">💬<span>Comunidad</span></button>
+                <button class="nav-btn" onclick="showProfile()">⚙️<span>Perfil</span></button>
+            </nav>
+        </div>
+
+        <!-- Pantalla de síntomas -->
+        <div id="symptoms-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="btn-back" onclick="showDashboard()">←</button>
+                <h2>Registro de Síntomas</h2>
+            </header>
+
+            <div class="content-container">
+                <div class="form-group">
+                    <label>Fecha</label>
+                    <input type="date" id="symptom-date" value="">
+                </div>
+
+                <div class="form-group">
+                    <label>¿Cómo te sientes hoy?</label>
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="excelente">😊</button>
+                        <button class="mood-btn" data-mood="bien">🙂</button>
+                        <button class="mood-btn" data-mood="regular">😐</button>
+                        <button class="mood-btn" data-mood="mal">😞</button>
+                        <button class="mood-btn" data-mood="muy-mal">😢</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nivel de energía (1-10)</label>
+                    <input type="range" id="energy-level" min="1" max="10" value="5">
+                    <span id="energy-value">5</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Síntomas experimentados</label>
+                    <div class="symptoms-list">
+                        <label><input type="checkbox" value="fatiga"> Fatiga</label>
+                        <label><input type="checkbox" value="intolerancia-frio"> Intolerancia al frío</label>
+                        <label><input type="checkbox" value="aumento-peso"> Aumento de peso</label>
+                        <label><input type="checkbox" value="perdida-peso"> Pérdida de peso</label>
+                        <label><input type="checkbox" value="nerviosismo"> Nerviosismo</label>
+                        <label><input type="checkbox" value="palpitaciones"> Palpitaciones</label>
+                        <label><input type="checkbox" value="temblores"> Temblores</label>
+                        <label><input type="checkbox" value="dolor-cuello"> Dolor en el cuello</label>
+                        <label><input type="checkbox" value="cambios-piel"> Cambios en la piel</label>
+                        <label><input type="checkbox" value="caida-cabello"> Caída del cabello</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Notas adicionales</label>
+                    <textarea id="symptom-notes" rows="4" placeholder="Escribe aquí cualquier observación..."></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="saveSymptom()">Guardar Registro</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de medicamentos -->
+        <div id="medication-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="btn-back" onclick="showDashboard()">←</button>
+                <h2>Mis Medicamentos</h2>
+                <button class="btn-icon" onclick="addMedication()">+</button>
+            </header>
+
+            <div class="content-container">
+                <div id="medication-list" class="medication-list">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de psicología/chatbot -->
+        <div id="psychology-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="btn-back" onclick="showDashboard()">←</button>
+                <h2>Apoyo Psicológico</h2>
+            </header>
+
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages">
+                    <div class="message bot-message">
+                        <p>Hola, soy tu asistente virtual. Estoy aquí para escucharte y apoyarte. ¿Cómo te sientes hoy?</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." onkeypress="handleChatEnter(event)">
+                    <button class="btn-send" onclick="sendChatMessage()">Enviar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de comunidad -->
+        <div id="community-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="btn-back" onclick="showDashboard()">←</button>
+                <h2>Comunidad</h2>
+            </header>
+
+            <div class="content-container">
+                <button class="btn btn-primary btn-block" onclick="createPost()">Crear publicación</button>
+
+                <div id="community-posts" class="community-posts">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de educación -->
+        <div id="education-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="btn-back" onclick="showDashboard()">←</button>
+                <h2>Educación sobre Tiroides</h2>
+            </header>
+
+            <div class="content-container">
+                <div class="education-cards">
+                    <div class="education-card">
+                        <h3>¿Qué es la tiroides?</h3>
+                        <p>La glándula tiroides es una pequeña glándula con forma de mariposa ubicada en la base del cuello que regula el metabolismo del cuerpo.</p>
+                        <button class="btn btn-secondary" onclick="showEducationDetail('que-es')">Leer más</button>
+                    </div>
+
+                    <div class="education-card">
+                        <h3>Hipotiroidismo</h3>
+                        <p>Condición en la que la tiroides no produce suficientes hormonas tiroideas, lo que ralentiza el metabolismo.</p>
+                        <button class="btn btn-secondary" onclick="showEducationDetail('hipotiroidismo')">Leer más</button>
+                    </div>
+
+                    <div class="education-card">
+                        <h3>Hipertiroidismo</h3>
+                        <p>Condición en la que la tiroides produce demasiadas hormonas, acelerando el metabolismo del cuerpo.</p>
+                        <button class="btn btn-secondary" onclick="showEducationDetail('hipertiroidismo')">Leer más</button>
+                    </div>
+
+                    <div class="education-card">
+                        <h3>Alimentación saludable</h3>
+                        <p>Consejos nutricionales específicos para personas con problemas de tiroides.</p>
+                        <button class="btn btn-secondary" onclick="showEducationDetail('alimentacion')">Leer más</button>
+                    </div>
+
+                    <div class="education-card">
+                        <h3>Ejercicio y actividad física</h3>
+                        <p>Recomendaciones de ejercicios adaptados para mejorar tu bienestar.</p>
+                        <button class="btn btn-secondary" onclick="showEducationDetail('ejercicio')">Leer más</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de reportes -->
+        <div id="reports-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="btn-back" onclick="showDashboard()">←</button>
+                <h2>Mis Reportes</h2>
+            </header>
+
+            <div class="content-container">
+                <div class="report-actions">
+                    <button class="btn btn-secondary" onclick="generatePDF()">📄 Generar PDF</button>
+                    <button class="btn btn-secondary" onclick="shareReport()">📤 Compartir</button>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Evolución del peso</h3>
+                    <canvas id="weight-chart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Nivel de energía</h3>
+                    <canvas id="energy-chart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Estado de ánimo</h3>
+                    <canvas id="mood-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de perfil -->
+        <div id="profile-screen" class="screen hidden">
+            <header class="app-header">
+                <button class="btn-back" onclick="showDashboard()">←</button>
+                <h2>Mi Perfil</h2>
+            </header>
+
+            <div class="content-container">
+                <div class="profile-info">
+                    <div class="profile-avatar">👤</div>
+                    <h3 id="profile-name">Usuario</h3>
+                    <p id="profile-email">email@example.com</p>
+                </div>
+
+                <div class="profile-options">
+                    <button class="profile-option" onclick="editProfile()">
+                        <span>✏️ Editar perfil</span>
+                        <span>→</span>
+                    </button>
+                    <button class="profile-option" onclick="showNotificationSettings()">
+                        <span>🔔 Notificaciones</span>
+                        <span>→</span>
+                    </button>
+                    <button class="profile-option" onclick="showPrivacySettings()">
+                        <span>🔒 Privacidad</span>
+                        <span>→</span>
+                    </button>
+                    <button class="profile-option" onclick="showAbout()">
+                        <span>ℹ️ Acerca de</span>
+                        <span>→</span>
+                    </button>
+                    <button class="profile-option logout-btn" onclick="logout()">
+                        <span>🚪 Cerrar sesión</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Registrar Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registrado'))
+                    .catch(err => console.log('Error al registrar Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>

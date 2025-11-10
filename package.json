@@ -1,0 +1,35 @@
+{
+  "name": "thyroid-amor",
+  "version": "1.0.0",
+  "description": "Una aplicación móvil para el manejo de la tiroides",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8080 -o",
+    "build": "echo 'Build completed'",
+    "serve": "npx http-server -p 8080",
+    "lighthouse": "npx lighthouse http://localhost:8080 --view",
+    "pwa-asset-generator": "npx pwa-asset-generator icon-original.svg icons"
+  },
+  "keywords": [
+    "thyroid",
+    "health",
+    "medical",
+    "pwa",
+    "tiroides",
+    "salud"
+  ],
+  "author": "Leidy Adriana Beltran, Miguel Eduardo Nuñez Barbosa, Jeison Daniel Fernandez Acevedo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/thyroid-amor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tu-usuario/thyroid-amor/issues"
+  },
+  "homepage": "https://github.com/tu-usuario/thyroid-amor#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "lighthouse": "^11.0.0"
+  }
+}
